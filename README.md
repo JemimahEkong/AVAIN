@@ -332,33 +332,11 @@ AVAIN is an **experimental application-layer registry and migration coordination
 | Link | Description |
 |---|---|
 | **GitHub repository** | <https://github.com/JemimahEkong/AVAIN> |
-| **Live application** | TODO: Add public URL if available |
-| **Demo video** | TODO: Add YouTube URL if available |
+| **Live application** | TODO: Will be added soon |
+| **Demo video** | https://youtu.be/hp57yA5R7qY |
 | **X Layer Explorer** | <https://www.okx.com/web3/explorer/xlayer> |
 | **Deployed contract references** | See Mainnet addresses in section H |
 
-If a public URL or demo video is not yet available, use the placeholder `TODO: Add ...` rather than fabricating one.
-
----
-
-## Table of contents
-
-| Section | |
-|---|---|
-| A | Project overview |
-| B | Problem statement |
-| C | Our solution |
-| D | Ideation and design rationale |
-| E | How AVAIN works |
-| F | TapeOut integration |
-| G | Smart contract architecture |
-| H | Mainnet deployment |
-| I | Technology stack |
-| J | Application pages |
-| K | Local setup and reproduction |
-| L | Testing and verification |
-| M | Important limitations and security considerations |
-| N | Demo and links |
 
 ---
 
