@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 240 4% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 5% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 160 100% 80%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 240 4% 8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 4% 8%;
+    --muted-foreground: 240 5% 62%;
+    --accent: 160 100% 80%;
+    --accent-foreground: 0 0% 0%;
+    /* No red anywhere: errors are white on charcoal with a mint rule. */
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 240 5% 13%;
+    --input: 240 5% 16%;
+    --ring: 160 100% 80%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::selection {
+    background: rgba(152, 255, 224, 0.25);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(152, 255, 224, 0.6);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f1f22;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2c2c30;
+  }
+}
+
+@layer components {
+  /* Fine grid + slow mint field. Pure CSS, cheap, no canvas. */
+  .bg-field {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .bg-field::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 20%, transparent 78%);
+  }
+
+  .glow {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .panel {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .panel-soft {
+    @apply rounded-lg border border-line/70 bg-surface-2/60;
+  }
+
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+
+  .mint-text {
+    background-image: linear-gradient(
+      100deg,
+      #ffffff 0%,
+      #ffffff 32%,
+      #98ffe0 50%,
+      #ffffff 68%,
+      #ffffff 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: mint-pan 9s ease-in-out infinite;
+  }
+
+  .mono {
+    @apply font-mono tracking-tight;
+  }
+
+  .label-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,19 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+# via-ir: the fork rehearsal test is a long linear transcript and exceeds the
+# legacy codegen stack limit. Also keeps production contracts safe as they grow.
+via_ir = true
+fs_permissions = [{ access = "read", path = "../deployments" }]
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.ci]
+fuzz = { runs = 1024 }
